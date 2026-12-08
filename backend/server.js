@@ -31,19 +31,17 @@ const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   try {
-    if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
-      throw new Error("Missing environment variables");
-    }
-
     await mongoose.connect(process.env.MONGO_URI);
 
-    console.log("MongoDB connected successfully");
+    console.log("MongoDB Atlas connected successfully");
+    console.log("Database:", mongoose.connection.name);
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
+
   } catch (error) {
-    console.error("Startup failed:", error.message);
+    console.error("MongoDB connection failed:", error.message);
     process.exit(1);
   }
 }

@@ -7,6 +7,8 @@ async function seed() {
   try {
     await mongoose.connect(process.env.MONGO_URI);
 
+    console.log("MongoDB Atlas connected");
+
     const hubs = [
       {
         name: "SwiftParcel Anand Hub",
@@ -37,8 +39,9 @@ async function seed() {
     }
 
     console.log("Three hubs seeded successfully");
+
   } catch (error) {
-    console.error(error.message);
+    console.error("Error:", error.message);
     process.exitCode = 1;
   } finally {
     await mongoose.disconnect();
